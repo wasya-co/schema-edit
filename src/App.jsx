@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react"
 import Ajv2020 from "ajv/dist/2020.js"
 import addFormats from "ajv-formats"
 import yaml from "js-yaml"
-import defaultSchema from "../schemas/schema-node.json"
+import defaultSchema from "../schemas/d10-nodes.json"
 
 const bundledSchemas = Object.entries(import.meta.glob("../schemas/*.json", { eager: true, import: "default" }))
   .map(([path, schema]) => ({ name: path.split("/").pop(), schema }))
@@ -263,17 +263,25 @@ export default function App() {
   }
 
   return <main className="app">
-    <header><div><p className="eyebrow">JSON SCHEMA</p><h1>Document builder</h1><p className="subtitle">Build a YAML document from a JSON Schema, or upload an existing YAML document to modify it.</p></div>
+    <header>
+      <div>
+        <p className="tagline">SchemaEdit</p>
+        {/* <h1>SchemaEdit</h1> */}
+        {/* <p className="subtitle">Build a YAML document from a JSON Schema, or upload an existing YAML document to modify it.</p> */}
+      </div>
       <div className="header-actions">
         <button className="secondary theme-toggle" type="button" aria-pressed={darkTheme} onClick={() => setDarkTheme(v => !v)}>
           {darkTheme ? "Light theme" : "Dark theme"}
         </button>
-        <button className="secondary" onClick={() => setShowSchema(v => !v)}>{showSchema ? "Hide schema" : "Edit schema"}</button>
+        {/* <button className="secondary" onClick={() => setShowSchema(v => !v)}>{showSchema ? "Hide schema" : "Edit schema"}</button> */}
       </div>
     </header>
 
     <section className="panel schema-upload">
-      <div><h2>Schema</h2><p>Upload a JSON Schema file, or load one of the schemas in the schemas folder.</p></div>
+      <div>
+        <h2>Json Schema</h2>
+        <p>Upload a JSON Schema file, or load one from schemas/ .</p>
+      </div>
       <div className="schema-actions">
         <label className="file-button">Upload schema<input type="file" accept=".json,application/json" onChange={uploadSchema} /></label>
         {bundledSchemas.map(({ name, schema: bundled }) => (
@@ -298,18 +306,26 @@ export default function App() {
     </section>}
 
     <section className="panel builder">
-      <div className="section-heading"><div><h2>Document content</h2><p>Add and edit entries. Fields are generated from the schema. Upload a YAML document to modify an existing one.</p></div>
-        <span className={validation.valid ? "status good" : "status bad"}>{validation.valid ? "Valid document" : "Not valid yet"}</span>
+      <div className="section-heading">
+        <div>
+          {/* <h2>Document content</h2>
+          <p>Add and edit entries. Fields are generated from the schema. Upload a YAML document to modify an existing one.</p> */}
+          <span className={validation.valid ? "status good" : "status bad"}>{validation.valid ? "Valid document" : "Not valid yet"}</span>
+        </div>
+        <div className="document-upload">
+          <label className="file-button">Upload document
+            <input type="file" accept=".yml,.yaml,application/yaml,application/x-yaml,text/yaml,text/x-yaml"
+              onChange={uploadDocument} />
+          </label>
+          {loadedDocumentName && !documentError && <span className="hint">Loaded {loadedDocumentName}. Edit it below, then download YAML to save it.</span>}
+        </div>
       </div>
-      <div className="document-upload">
-        <label className="file-button">Upload document<input type="file" accept=".yml,.yaml,application/yaml,application/x-yaml,text/yaml,text/x-yaml" onChange={uploadDocument} /></label>
-        {loadedDocumentName && !documentError && <span className="hint">Loaded {loadedDocumentName}. Edit it below, then download YAML to save it.</span>}
-      </div>
+
       {documentError && <p className="error">{documentError}</p>}
       <Field schema={schema} value={document} onChange={setDocument} name={schema.title || "Document"} path="document" />
       {!validation.valid && validation.errors.length > 0 && <div className="validation"><strong>Validation</strong><ul>{validation.errors.map((error, i) => <li key={i}>{error.instancePath || "/"}: {error.message}</li>)}</ul></div>}
       <div className="actions"><button onClick={download} disabled={!validation.valid}>Download YAML</button><button className="secondary" onClick={() => { setDocument(defaultFor(schema)); setDocumentName("document.yml"); setLoadedDocumentName(""); setDocumentError("") }}>Reset document</button></div>
-      <p className="hint">Download is enabled only when the document passes JSON Schema validation.</p>
+      {/* <p className="hint">Download is enabled only when the document passes JSON Schema validation.</p> */}
     </section>
   </main>
 }

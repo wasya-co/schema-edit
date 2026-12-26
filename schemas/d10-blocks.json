@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "drup10 blocks",
+  "type": "array",
+
+  "$defs": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "update": { "type": "boolean", "default": false },
+        "replace": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    },
+    "section_fields": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "object",
+          "properties": {
+            "format": { "enum": ["basic_html", "full_html", "plaintext"], "type": "string", "default": "basic_html" },
+            "value": { "type": "string" }
+          },
+          "required": [ "format", "value" ],
+          "additionalProperties": false
+        },
+        "field_class_name": { "type": "string", "default": "" },
+        "field_custom_css": { "type": "string", "default": "" },
+        "field_illustration_html": { "type": "string", "format": "textarea" },
+        "field_image_thumb": { "type": "string" },
+        "field_is_reverse": { "type": "boolean", "default": false },
+        "field_link_text": { "type": "string" },
+        "field_link_url": { "type": "string" },
+        "field_link2_text": { "type": "string" },
+        "field_link2_url": { "type": "string" },
+        "field_style": { "enum": ["style_1", "style_2", "style_3"], "type": "string", "default": "style_2" },
+        "field_subtitle": { "type": "string" },
+        "field_tagline": { "type": "string" }
+      }
+    }
+  },
+
+  "items": {
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "type": { "const": "section_about_10" },
+          "info": { "type": "string", "minLength": 1 },
+          "fields": { "$ref": "#/$defs/section_fields", "unevaluatedProperties": false },
+          "meta": { "$ref": "#/$defs/meta" }
+        },
+        "required": [ "type", "info" ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "type": { "const": "section_cta" },
+          "info": { "type": "string", "minLength": 1 },
+          "fields": { "$ref": "#/$defs/section_fields",
+            "properties": {
+              "field_image_hero": { "type": "string" }
+            }, "unevaluatedProperties": false },
+          "meta": { "$ref": "#/$defs/meta" }
+        },
+        "required": [ "type", "info" ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "type": { "const": "section_list_10" },
+          "info": { "type": "string", "minLength": 1 },
+          "fields": {
+            "$ref": "#/$defs/section_fields",
+            "properties": {
+              "field_view_ref": { "type": "string", "pattern": ":" }
+            }, "unevaluatedProperties": false
+          },
+          "meta": { "$ref": "#/$defs/meta" }
+        },
+        "required": [ "type", "info" ]
+      },
+
+
+
+
+
+      {
+        "type": "object",
+        "properties": {
+          "type": { "const": "layout_block" },
+          "info": { "type": "string", "minLength": 1 },
+          "meta": { "$ref": "#/$defs/meta" }
+        },
+        "required": [
+          "type",
+          "info"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "basic"
+          },
+          "info": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fields": {
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "object",
+                "properties": {
+                  "format": {
+                    "type": "string",
+                    "enum": ["basic_html", "full_html", "plaintext"],
+                    "default": "basic_html"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "format",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          "meta": { "$ref": "#/$defs/meta" }
+        },
+        "required": [
+          "type",
+          "info",
+          "fields"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  }
+}

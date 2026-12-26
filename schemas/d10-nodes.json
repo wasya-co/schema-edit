@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A Drupal 10 page",
+  "$defs": {
+    "layout_region": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string" },
+          "info": { "type": "string" }
+        },
+        "required": ["type", "info"],
+        "additionalProperties": false
+      }
+    },
+
+    "layout_onecol_any": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "layout_onecol_any" },
+        "regions": {
+          "type": "object",
+          "properties": {
+            "first": { "$ref": "#/$defs/layout_region" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["type"],
+      "additionalProperties": false
+    },
+
+    "layout_twocol_any": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "layout_twocol_any" },
+        "regions": {
+          "type": "object",
+          "properties": {
+            "first": { "$ref": "#/$defs/layout_region" },
+            "second": { "$ref": "#/$defs/layout_region" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["type"],
+      "additionalProperties": false
+    },
+
+    "layout_threecol_any": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "layout_threecol_any" },
+        "regions": {
+          "type": "object",
+          "properties": {
+            "first": { "$ref": "#/$defs/layout_region" },
+            "second": { "$ref": "#/$defs/layout_region" },
+            "third": { "$ref": "#/$defs/layout_region" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["type"],
+      "additionalProperties": false
+    },
+
+    "layout_fourcol_any": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "layout_fourcol_any" },
+        "regions": {
+          "type": "object",
+          "properties": {
+            "first": { "$ref": "#/$defs/layout_region" },
+            "second": { "$ref": "#/$defs/layout_region" },
+            "third": { "$ref": "#/$defs/layout_region" },
+            "fourth": { "$ref": "#/$defs/layout_region" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["type"],
+      "additionalProperties": false
+    }
+  },
+  "type": "array",
+  "items": {
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "type": { "const": "issue" },
+          "path": { "type": "string" },
+
+          "fields": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+
+              "field_is_reverse": { "type": "boolean", "default": false },
+              "field_tagline": { "type": "string" },
+              "field_subtitle": { "type": "string" },
+
+              "body": {
+                "type": "object",
+                "properties": {
+                  "format": {
+                    "type": "string",
+                    "enum": ["basic_html", "full_html", "plaintext"],
+                    "default": "basic_html"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "format",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [ "title" ],
+            "additionalProperties": false
+          },
+
+
+          "sections": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                { "$ref": "#/$defs/layout_onecol_any" }
+              ]
+            }
+          },
+
+          "meta": {
+            "type": "object",
+            "properties": {
+              "update": { "type": "boolean", "default": false },
+              "replace": { "type": "boolean", "default": false }
+            },
+            "additionalProperties": false
+          }
+
+        },
+        "required": [ "type", "fields" ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "type": { "const": "slide" },
+
+          "fields": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+
+              "field_tagline": { "type": "string" },
+              "field_subtitle": { "type": "string" },
+
+              "field_image_hero": { "type": "string" },
+              "field_image_thumb": { "type": "string" },
+              "field_icon": { "type": "string" },
+
+              "field_link_text": { "type": "string" },
+              "field_link_url": { "type": "string" },
+
+              "field_class_name": { "type": "string" },
+              "field_tags": { "type": "string" },
+
+              "body": {
+                    "type": "object",
+                    "properties": {
+                      "format": { "type": "string", "enum": ["basic_html", "full_html", "plaintext"], "default": "basic_html"
+                      }, "value": { "type": "string" } },
+                    "required": [ "format", "value" ]
+                  }
+            },
+            "required": [ "title" ],
+            "additionalProperties": false
+          },
+
+
+          "meta": {
+            "type": "object",
+            "properties": {
+              "update": { "type": "boolean", "default": false },
+              "replace": { "type": "boolean", "default": false }
+            }
+          }
+
+        },
+        "required": [ "type", "fields" ]
+      }
+    ]
+  }
+}

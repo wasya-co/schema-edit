@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["app", "appliance_slug"],
+  "properties": {
+    "app": {
+      "type": "object",
+      "required": [
+        "db_host",
+        "db_user",
+        "db_password",
+        "db_port",
+        "db_name"
+      ],
+      "properties": {
+        "db_host": {
+          "type": "string"
+        },
+        "db_user": {
+          "type": "string"
+        },
+        "db_password": {
+          "type": "string"
+        },
+        "db_port": {
+          "type": "integer",
+          "default": 3306
+        },
+        "db_name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "appliance_slug": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
